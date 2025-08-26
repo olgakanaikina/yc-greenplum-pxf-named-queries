@@ -7,8 +7,8 @@ locals {
   # The following settings are to be specified by the user. Change them as you wish.
 
   # Settings for the Managed Service for Greenplum® cluster:
-  mgp_version  = "6.25" # Greenplum® version
-  mgp_password = ""     # Greenplum® admin's password
+  mgp_version  = "" # Greenplum® version
+  mgp_password = "" # Greenplum® admin's password
 
   # Settings for the Managed Service for PostgreSQL cluster:
   mpg_version  = "" # PostgreSQL version. For available versions, see https://cloud.yandex/en/docs/managed-postgresql/operations/cluster-version-update.
@@ -17,23 +17,23 @@ locals {
   # The following settings are predefined. Change them only if necessary.
 
   # Settings for the Managed Service for Greenplum® cluster:
-  mgp_network_name        = "mgp-network"        # Name of the network for the Greenplum® cluster
-  mgp_subnet_name         = "mgp-subnet-a"       # Name of the subnet for the Greenplum® cluster
-  mgp_security_group_name = "mgp-security-group" # Name of the security group for the Greenplum® cluster
-  mgp_gateway             = "mgp-gateway"        # Name of the NAT gateway for the Greenplum® cluster
-  mgp_route_table         = "mgp-rt"             # Name of the route table for the Greenplum® cluster
-  mgp_cluster_name        = "mgp-cluster"        # Name of the Greenplum® cluster
-  mgp_username            = "mgp-user"           # Username of the Greenplum® cluster
+  mgp_network_name        = "mgp-network"        # Name of the network for the Managed Service for Greenplum® cluster
+  mgp_subnet_name         = "mgp-subnet-a"       # Name of the subnet for the Managed Service for Greenplum® cluster
+  mgp_security_group_name = "mgp-security-group" # Name of the security group for the Managed Service for Greenplum® cluster
+  mgp_gateway             = "mgp-gateway"        # Name of the NAT gateway for the Managed Service for Greenplum® cluster
+  mgp_route_table         = "mgp-rt"             # Name of the route table for the Managed Service for Greenplum® cluster
+  mgp_cluster_name        = "mgp-cluster"        # Name of the Managed Service for Greenplum® cluster
+  mgp_username            = "mgp-user"           # Username of the Managed Service for Greenplum® cluster
 
   # Settings for the Managed Service for PostgreSQL cluster:
-  mpg_network_name        = "mpg-network"        # Name of the network for the PostgreSQL cluster
-  mpg_subnet_name         = "mpg-subnet-a"       # Name of the subnet for the PostgreSQL cluster
-  mpg_security_group_name = "mpg-security-group" # Name of the security group for the PostgreSQL cluster
-  mpg_gateway             = "mpg-gateway"        # Name of the NAT gateway for the PostgreSQL cluster
-  mpg_route_table         = "mpg-rt"             # Name of the route table for the PostgreSQL cluster
-  mpg_cluster_name        = "mpg-cluster"        # Name of the PostgreSQL cluster
-  mpg_db_name             = "mpg-db"             # Name of the PostgreSQL cluster database
-  mpg_username            = "mpg-user"           # Username of the PostgreSQL cluster
+  mpg_network_name        = "mpg-network"        # Name of the network for the Managed Service for PostgreSQL cluster
+  mpg_subnet_name         = "mpg-subnet-a"       # Name of the subnet for the Managed Service for PostgreSQL cluster
+  mpg_security_group_name = "mpg-security-group" # Name of the security group for the Managed Service for PostgreSQL cluster
+  mpg_gateway             = "mpg-gateway"        # Name of the NAT gateway for the Managed Service for PostgreSQL cluster
+  mpg_route_table         = "mpg-rt"             # Name of the route table for the Managed Service for PostgreSQL cluster
+  mpg_cluster_name        = "mpg-cluster"        # Name of the Managed Service for PostgreSQL cluster
+  mpg_db_name             = "mpg-db"             # Name of the Managed Service for PostgreSQL cluster database
+  mpg_username            = "mpg-user"           # Username of the Managed Service for PostgreSQL cluster
 
 }
 
@@ -111,12 +111,12 @@ resource "yandex_vpc_security_group" "mpg-security-group" {
 }
 
 resource "yandex_vpc_gateway" "mgp-gateway" {
-  description = "NAT gateway for the Greenplum® cluster"
+  description = "NAT gateway for the Managed Service for Greenplum® cluster"
   name        = local.mgp_gateway
 }
 
 resource "yandex_vpc_route_table" "mgp-rt" {
-  description = "Route table for the Greenplum® cluster"
+  description = "Route table for the Managed Service for Greenplum® cluster"
   name        = local.mgp_route_table
   network_id  = yandex_vpc_network.mgp-network.id
 
@@ -127,12 +127,12 @@ resource "yandex_vpc_route_table" "mgp-rt" {
 }
 
 resource "yandex_vpc_gateway" "mpg-gateway" {
-  description = "NAT gateway for the PostgreSQL cluster"
+  description = "NAT gateway for the Managed Service for PostgreSQL cluster"
   name        = local.mpg_gateway
 }
 
 resource "yandex_vpc_route_table" "mpg-rt" {
-  description = "Route table for the PostgreSQL cluster"
+  description = "Route table for the Managed Service for PostgreSQL cluster"
   name        = local.mpg_route_table
   network_id  = yandex_vpc_network.mpg-network.id
 
@@ -157,7 +157,7 @@ resource "yandex_mdb_greenplum_cluster" "mgp-cluster" {
   master_subcluster {
     resources {
       resource_preset_id = "s3-c8-m32" # 8 vCPU, 32 GB RAM
-      disk_size          = 100         # GB
+      disk_size          = 10          # GB
       disk_type_id       = "network-ssd"
     }
   }
@@ -187,7 +187,7 @@ resource "yandex_mdb_postgresql_cluster" "mpg-cluster" {
     resources {
       resource_preset_id = "s2.micro"
       disk_type_id       = "network-ssd"
-      disk_size          = "20"
+      disk_size          = "10"
     }
   }
 
